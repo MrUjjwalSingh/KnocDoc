@@ -63,7 +63,7 @@ async def get_provider(
     )
 
     # Extract coordinates
-    from app.routers.search import extract_lat_lng
+    from app.search.service import extract_lat_lng
     lat, lng = extract_lat_lng(provider.location)
 
     doctors_out = [DoctorOut.from_orm_with_languages(doc) for doc in provider.doctors]

@@ -20,6 +20,10 @@ seed:
 seed-lucknow:
 	docker compose exec api python -m db.seed.lucknow --reset
 
+# Seed all real doctors (Lucknow + Delhi, Mumbai, Bangalore, Chennai from Excel)
+seed-excel:
+	docker compose exec api python -m db.seed.excel_doctors --reset
+
 # Run backend tests
 test-api:
 	docker compose exec api pytest tests/ -v --tb=short

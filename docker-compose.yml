@@ -46,6 +46,7 @@ services:
     volumes:
       - ./services/api:/app
       - ./db:/app/db
+      - ./llm_test:/app/llm_test:ro
     command: uvicorn app.main:app --host 0.0.0.0 --port 8000 --reload
 
   web:

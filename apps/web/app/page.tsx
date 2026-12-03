@@ -8,18 +8,26 @@ import { fetchConfig } from "@/lib/api";
 import { trackEvent } from "@/lib/analytics";
 import { AppConfig, NeedCategory } from "@/lib/types";
 
-// Seeded popular areas in Lucknow for manual fallback
+// Seeded popular areas for manual fallback across supported cities
 const POPULAR_AREAS = [
   { name: "Hazratganj (Central Lucknow)", lat: 26.8555, lng: 80.9430 },
-  { name: "Gomti Nagar (East Hub)", lat: 26.8505, lng: 81.0095 },
-  { name: "Alambagh (South / Kanpur Rd)", lat: 26.8015, lng: 80.8950 },
-  { name: "Aliganj (North)", lat: 26.9052, lng: 80.9480 },
-  { name: "Indira Nagar", lat: 26.8833, lng: 80.9833 },
-  { name: "Mahanagar / Nirala Nagar", lat: 26.8775, lng: 80.9562 },
-  { name: "Chowk / KGMU (Old City)", lat: 26.8633, lng: 80.9033 },
-  { name: "Aminabad", lat: 26.8463, lng: 80.9263 },
-  { name: "Golf City / Shaheed Path (Medanta)", lat: 26.7773, lng: 80.9857 },
-  { name: "Raebareli Road (SGPGI)", lat: 26.7464, lng: 80.9361 },
+  { name: "Gomti Nagar (East Hub, Lucknow)", lat: 26.8505, lng: 81.0095 },
+  { name: "Alambagh (South / Kanpur Rd, Lucknow)", lat: 26.8015, lng: 80.8950 },
+  { name: "Aliganj (North, Lucknow)", lat: 26.9052, lng: 80.9480 },
+  { name: "Indira Nagar, Lucknow", lat: 26.8833, lng: 80.9833 },
+  { name: "Mahanagar / Nirala Nagar, Lucknow", lat: 26.8775, lng: 80.9562 },
+  { name: "Chowk / KGMU (Old City, Lucknow)", lat: 26.8633, lng: 80.9033 },
+  { name: "Aminabad, Lucknow", lat: 26.8463, lng: 80.9263 },
+  { name: "Golf City / Shaheed Path (Medanta, Lucknow)", lat: 26.7773, lng: 80.9857 },
+  { name: "Raebareli Road (SGPGI, Lucknow)", lat: 26.7464, lng: 80.9361 },
+  { name: "Saket / Green Park (South Delhi)", lat: 28.5450, lng: 77.2066 },
+  { name: "Dwarka / Janakpuri (West Delhi)", lat: 28.5902, lng: 77.0642 },
+  { name: "Andheri West / Powai (Mumbai)", lat: 19.1265, lng: 72.8245 },
+  { name: "Dadar / Lower Parel (South-Central Mumbai)", lat: 19.0195, lng: 72.8398 },
+  { name: "Koramangala / HSR Layout (Bengaluru)", lat: 12.9250, lng: 77.6290 },
+  { name: "Electronic City (Bengaluru)", lat: 12.8452, lng: 77.6602 },
+  { name: "Anna Nagar / Kilpauk (Chennai)", lat: 13.0820, lng: 80.2260 },
+  { name: "Nungambakkam / Adyar (Chennai)", lat: 13.0400, lng: 80.2490 },
 ];
 
 export default function SearchPage() {

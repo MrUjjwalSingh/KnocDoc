@@ -20,6 +20,15 @@ SPECIALTY_SLUGS = [
     "dermatology",
     "gastroenterology",
     "ent",
+    "cardiology",
+    "gynecology",
+    "ophthalmology",
+    "urology",
+    "neurology",
+    "endocrinology",
+    "general_surgery",
+    "oncology",
+    "homeopathy",
 ]
 
 

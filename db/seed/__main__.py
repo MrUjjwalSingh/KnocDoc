@@ -72,14 +72,27 @@ def seed_specialties(session: Session) -> dict[str, Specialty]:
         ("dermatology", "Dermatology"),
         ("gastroenterology", "Gastroenterology"),
         ("ent", "ENT (Ear, Nose & Throat)"),
+        ("cardiology", "Cardiology"),
+        ("gynecology", "Obstetrics & Gynecology"),
+        ("ophthalmology", "Ophthalmology"),
+        ("urology", "Urology"),
+        ("neurology", "Neurology"),
+        ("endocrinology", "Endocrinology & Diabetology"),
+        ("general_surgery", "General Surgery"),
+        ("oncology", "Oncology"),
+        ("homeopathy", "Homeopathy"),
     ]
-    specialties = {}
+    existing = {s.slug: s for s in session.query(Specialty).all()}
+    specialties = dict(existing)
+    added = 0
     for slug, name in specialties_data:
-        s = Specialty(id=uuid.uuid4(), slug=slug, name=name)
-        session.add(s)
-        specialties[slug] = s
+        if slug not in specialties:
+            s = Specialty(id=uuid.uuid4(), slug=slug, name=name)
+            session.add(s)
+            specialties[slug] = s
+            added += 1
     session.flush()
-    print(f"✅ Seeded {len(specialties)} specialties.")
+    print(f"✅ Seeded {added} new specialties ({len(specialties)} total).")
     return specialties
 
 
@@ -92,14 +105,21 @@ def seed_languages(session: Session) -> dict[str, Language]:
         ("fr", "French"),
         ("de", "German"),
         ("kok", "Konkani"),
+        ("ta", "Tamil"),
+        ("mr", "Marathi"),
+        ("kn", "Kannada"),
     ]
-    languages = {}
+    existing = {lang.code: lang for lang in session.query(Language).all()}
+    languages = dict(existing)
+    added = 0
     for code, name in languages_data:
-        lang = Language(id=uuid.uuid4(), code=code, name=name)
-        session.add(lang)
-        languages[code] = lang
+        if code not in languages:
+            lang = Language(id=uuid.uuid4(), code=code, name=name)
+            session.add(lang)
+            languages[code] = lang
+            added += 1
     session.flush()
-    print(f"✅ Seeded {len(languages)} languages.")
+    print(f"✅ Seeded {added} new languages ({len(languages)} total).")
     return languages
 
 
